@@ -12,7 +12,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Node 25+ images ship without corepack; keep pnpm in sync with "packageManager"
-RUN npm install -g pnpm@12.5.1 \
+RUN npm install -g --allow-scripts=pnpm pnpm@12.28.0 \
  && pnpm install --frozen-lockfile
 
 # ============================================
@@ -24,7 +24,7 @@ WORKDIR /app
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN npm install -g pnpm@12.5.1
+RUN npm install -g --allow-scripts=pnpm pnpm@12.28.0
 
 COPY --from=deps /app/node_modules ./node_modules
 
